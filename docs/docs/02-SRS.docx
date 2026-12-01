@@ -1,0 +1,94 @@
+Clinic Queue System: Software Requirements Specification (SRS)
+USTED (University of Skills Training and Entrepreneurial Development) Author: GROUP 5 | Version 0.1 (draft) | [10/23/26]
+1. Introduction
+1.1 Purpose
+This document describes what the Clinic Queue System must do. It is the reference for design, coding, testing and the final demo.
+1.2 Scope
+The Clinic Queue System is a web application that lets USTED students join the campus clinic queue or book a slot, see their position and estimated wait, and receive SMS alerts. Clinic staff use a dashboard to manage the queue. The system does not store medical records or diagnoses.
+1.3 Definitions
+• Patient: a student using the clinic.
+• Staff: a clinic nurse or receptionist.
+• Queue entry: one patient's place in the queue for one service on one day.
+• No-show: a patient who was called but did not come.
+1.4 Overview
+Section 2 describes the product, Section 3 lists the requirements, Section 4 gives the use cases, and Section 5 lists constraints and assumptions.
+2. Overall Description
+2.1 Product perspective
+A standalone web system with three parts: a web interface, a Python/Flask back end with a MySQL database, and an external SMS provider [Africa's Talking / Arkesel / mNotify: choose one].
+2.2 User classes
+• Student (patient): registers, joins the queue or books a slot, and receives SMS.
+• Clinic staff: calls the next patient, marks patients seen or no-show, and closes the queue.
+• Administrator (optional): manages services and staff accounts. In the solo project, this can be the same as staff.
+2.3 Operating environment
+Modern web browsers on phones and laptops. Server runs Python 3.11+ and MySQL.
+3. Specific Requirements
+3.1 Functional requirements
+Core feature 1: Booking and queueing
+• FR-1: The system shall let a student choose a service (general consultation, lab, pharmacy).
+• FR-2: The system shall let a student join the day's queue for a service.
+• FR-3: The system shall let a student book an available time slot.
+• FR-4: The system shall prevent two patients from booking the same slot.
+• FR-5: The system shall prevent a patient from joining the same queue twice on the same day.
+• FR-6: The system shall let a student cancel their booking or leave the queue.
+Core feature 2: Staff dashboard
+• FR-7: The system shall let staff view the current queue in order.
+• FR-8: The system shall let staff call the next patient.
+• FR-9: The system shall let staff mark a patient as seen or no-show.
+• FR-10: The system shall let staff close the queue for the day.
+Core feature 3: SMS notifications
+• FR-11: The system shall send an SMS confirming a booking or queue entry.
+• FR-12: The system shall send an SMS when a patient is [3] places from the front.
+• FR-13: The system shall send an SMS reminder [30] minutes before a booked slot.
+• FR-14: The system shall record whether each SMS was sent successfully or failed.
+Optional features (if time allows)
+• FR-15: User registration and login for students and staff, with two roles.
+• FR-16: A live page showing a patient's position and estimated wait time.
+3.2 Non-functional requirements
+• NFR-1 Usability: a first-time student shall be able to join the queue in under 2 minutes without training.
+• NFR-2 Performance: pages shall load in under 3 seconds on a normal mobile connection.
+• NFR-3 Reliability: if an SMS fails to send, the queue shall keep working and the failure shall be logged.
+• NFR-4 Security: passwords shall be stored hashed, and API keys and database passwords shall be kept outside the code in a .env file.
+• NFR-5 Privacy: the system shall store only the data needed (name, student ID, phone number, service, queue status) and no medical details.
+• NFR-6 Compatibility: the interface shall work on small phone screens and common browsers.
+• NFR-7 Maintainability: the code shall be in a Git repository with clear commit messages, and the main queue logic shall have automated tests.
+3.3 Data requirements (summary)
+The database will hold: users, services, appointments or queue entries, and notifications. The full schema will be given in the design document.
+4. Use Cases
+UC-1: Join the queue
+• Actor: Student
+• Precondition: The queue for the chosen service is open.
+• Main flow: 1) Student opens the site. 2) Chooses a service. 3) Chooses to join the queue. 4) System adds the student, shows their position and sends a confirmation SMS.
+• Alternative flow: If the student is already in the queue, the system shows the current position instead of adding a second entry.
+• Postcondition: The student has one queue entry with status "waiting".
+UC-2: Book a slot
+• Actor: Student
+• Main flow: 1) Student chooses a service. 2) System shows available slots. 3) Student picks one. 4) System saves the booking and sends a confirmation SMS.
+• Alternative flow: If the slot was just taken, the system asks the student to pick another.
+UC-3: Call the next patient
+• Actor: Staff
+• Main flow: 1) Staff opens the dashboard. 2) Clicks Call next. 3) System marks the first waiting patient as "called". 4) System updates positions and sends "your turn is near" SMS messages where needed.
+UC-4: Mark seen or no-show
+• Actor: Staff
+• Main flow: Staff selects the called patient and marks them seen or no-show. The system updates the queue.
+UC-5: Receive SMS alert
+• Actor: Student (via the SMS provider)
+• Main flow: The system detects a patient has reached the alert position, sends an SMS and records the result.
+• Alternative flow: If sending fails, the system logs the failure and continues.
+5. Constraints, Assumptions and Risks
+5.1 Constraints
+• Solo project completed within 8 weeks.
+• Python/Flask and MySQL are the chosen tools.
+• The SMS service must have a free sandbox or test credits.
+5.2 Assumptions
+• Students have phones that can receive SMS.
+• Clinic staff will have a computer or phone to use the dashboard.
+• Clinic management agrees to try the system. [Confirm with the clinic.]
+5.3 Main risks (full list in the risk register)
+• SMS delivery fails or the provider changes terms.
+• Staff do not adopt the system.
+• Falling behind with no teammate as backup.
+6. Items to Complete Later
+• Interview results (Section 1.6 of the problem statement).
+• Final choice of SMS provider.
+• Alert thresholds in FR-12 and FR-13, after talking to clinic staff.
+• Link to UML diagrams and the design document.
