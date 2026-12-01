@@ -1,0 +1,38 @@
+1. Problem Statement
+
+1.1 Background
+USTED (University of Skills Training and Entrepreneurial Development) runs a campus clinic that serves students and staff. Patients arrive in person and are seen in the order they arrive. There is no system that tells them when their turn will come.
+
+1.2 Problem
+Students often wait about 3 hours at the clinic without knowing when they will be seen. This causes:
+
+Lost lecture and study time, because students cannot plan around the wait
+Crowded waiting areas
+Patients leaving and returning, or giving up without being seen
+No way for clinic staff to see how many patients are waiting or to predict the day's workload
+
+1.3 Users
+
+Students (main users): join a queue or book a slot, and receive SMS updates.
+Clinic staff: view the queue, call the next patient, and mark patients as seen or no-show.
+
+1.4 Proposed Solution
+A web-based Clinic Queue System. Students choose a service (for example general consultation, lab or pharmacy) and either book a time slot or join the day's queue. The system shows their position and estimated wait, and sends SMS messages for booking confirmation, "your turn is near" alerts and reminders. Staff use a dashboard to manage the queue.
+
+1.5 Scope (Core Features)
+
+Booking and queueing
+Staff dashboard
+SMS notifications
+
+Optional if time allows: user registration and login, and a live queue status page.
+
+1.6 Evidence from Users
+Interviews with 3 students, conducted on [date]:
+
+Reported wait time: about 3 hours
+Most common frustration: [from interviews]
+[N] of 3 said they would use SMS alerts
+
+1.7 Test Users
+Herbert Danso, Alex Moses and Silas Dodzi are students who visit the clinic. They will try the system and give feedback.
